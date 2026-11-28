@@ -1,4 +1,15 @@
-# scigantic-cards
+<h1 align="center">scigantic-cards</h1>
+
+<p align="center">
+    <a href="https://github.com/Scigantic/scigantic-cards/actions/workflows/ci.yml">
+        <img alt="CI" src="https://github.com/Scigantic/scigantic-cards/actions/workflows/ci.yml/badge.svg" /></a>
+    <a href="https://pypi.org/project/scigantic-cards/">
+        <img alt="PyPI" src="https://img.shields.io/pypi/v/scigantic-cards" /></a>
+    <a href="https://pypi.org/project/scigantic-cards/">
+        <img alt="PyPI - Python Version" src="https://img.shields.io/pypi/pyversions/scigantic-cards" /></a>
+    <a href="https://github.com/Scigantic/scigantic-cards/blob/main/LICENSE">
+        <img alt="License" src="https://img.shields.io/github/license/Scigantic/scigantic-cards" /></a>
+</p>
 
 A JSON format for describing a dataset to an LLM agent, a linter for it, and a command that drafts a card from a folder or bucket.
 
@@ -6,8 +17,8 @@ A card holds what the agent is unlikely to know already: which published dataset
 
 ## Install
 
-```
-pip install scigantic-cards
+```console
+$ pip install scigantic-cards
 ```
 
 Python 3.10 or newer. The core has no dependencies. Extras:
@@ -18,9 +29,20 @@ Python 3.10 or newer. The core has no dependencies. Extras:
 | `remote` | fsspec | listing buckets |
 | `s3`, `gcs` | fsspec and s3fs or gcsfs | S3 and GCS buckets |
 
+```console
+$ pip install 'scigantic-cards[headers,s3]'
 ```
-pip install 'scigantic-cards[headers,s3]'
+
+Browse more open scientific datasets in the [Scigantic catalog](https://scigantic.com).
+
+## Quickstart
+
+```console
+$ scigantic-cards init ~/data -o card.json
+$ scigantic-cards lint card.json
 ```
+
+The sections below show what each command reports.
 
 ## Draft a card from a folder
 
